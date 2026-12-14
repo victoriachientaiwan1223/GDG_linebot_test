@@ -65,8 +65,7 @@ def handle_message(event: Event):
         app.logger.info(f"收到的訊息: {user_message}")
 
         response = model.generate_content(
-            "請一律使用臺灣繁體中文回答。即使使用者用簡體中文提問，也請用繁體中文回覆。\n\n"
-            f"使用者的訊息：{user_message}"
+            f"請一律使用臺灣繁體中文回答。\n\n{user_message}"
         )
         reply_text = response.text if response else "抱歉，我無法回答這個問題。"
 
