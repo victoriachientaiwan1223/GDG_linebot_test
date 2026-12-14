@@ -64,7 +64,10 @@ def handle_message(event: Event):
         user_message = event.message.text  # 使用者的訊息
         app.logger.info(f"收到的訊息: {user_message}")
 
-        response = model.generate_content(user_message) # 傳送使用者的問題給 Gemini
+        response = model.generate_content(
+            "請一律使用臺灣繁體中文回答。即使使用者用簡體中文提問，也請用繁體中文回覆。\n\n"
+            f"使用者的訊息：{user_message}"
+        )
         reply_text = response.text if response else "抱歉，我無法回答這個問題。"
 
         line_bot_api.reply_message(
